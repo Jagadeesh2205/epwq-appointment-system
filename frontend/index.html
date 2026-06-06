@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="El Paso Water Quality appointment scheduling system with WhatsApp confirmation and automated reminders." />
+  <title>El Paso Water Quality — Appointment System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">&#x2B21;</span>
+        <div>
+          <div class="logo-title">El Paso Water Quality</div>
+          <div class="logo-sub">Appointment Management</div>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Live System
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── FORM PANEL ────────────────────────────────── -->
+    <section class="panel form-panel" id="form-panel">
+      <div class="panel-header">
+        <h2>Book Appointment</h2>
+        <p>Fill in the customer details to schedule and confirm via SMS.</p>
+      </div>
+
+      <div id="alert" class="alert hidden"></div>
+
+      <form id="appointmentForm" novalidate>
+
+        <div class="field">
+          <label for="customer_name">Customer Name</label>
+          <input
+            type="text"
+            id="customer_name"
+            name="customer_name"
+            placeholder="Jane Doe"
+            autocomplete="off"
+            required
+          />
+          <span class="field-error" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone_number">Phone Number <span class="hint">(E.164 format)</span></label>
+          <input
+            type="tel"
+            id="phone_number"
+            name="phone_number"
+            placeholder="+15551234567"
+            autocomplete="off"
+            required
+          />
+          <span class="field-error" id="err-phone"></span>
+        </div>
+
+        <div class="field">
+          <label for="appointment_time">Appointment Date &amp; Time</label>
+          <input
+            type="datetime-local"
+            id="appointment_time"
+            name="appointment_time"
+            required
+          />
+          <span class="field-error" id="err-time"></span>
+        </div>
+
+        <button type="submit" id="submitBtn">
+          <span class="btn-text">Schedule &amp; Send Confirmation</span>
+          <span class="btn-spinner hidden">Sending…</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ── DASHBOARD PANEL ──────────────────────────── -->
+    <section class="panel dashboard-panel" id="dashboard-panel">
+      <div class="panel-header">
+        <h2>Upcoming Appointments</h2>
+        <div class="refresh-row">
+          <span id="lastUpdated" class="last-updated">—</span>
+          <button id="refreshBtn" class="refresh-btn" title="Refresh">&#x21BA;</button>
+        </div>
+      </div>
+
+      <div id="tableWrapper">
+        <table id="appointmentsTable">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Appointment Time</th>
+              <th>Status</th>
+              <th>Confirmed</th>
+              <th>Reminder</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsBody">
+            <tr><td colspan="7" class="empty-row">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 El Paso Water Quality LLC — Better Call Centers. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
