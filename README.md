@@ -92,6 +92,24 @@ marks `reminder_sent = true` to prevent duplicates.
 4. Update `FRONTEND_ORIGIN` to your Vercel frontend URL
 5. Update `API_BASE` in `frontend/app.js` to your Vercel backend URL
 
+## How to Test / Verify (Live App)
+
+To test the live application and receive WhatsApp messages via the Twilio Sandbox:
+
+1. **Opt-in to the Sandbox:**
+   Send a WhatsApp message from your phone to **`+1 415 523 8886`** with the exact code:
+   ```
+   join basic-vegetable
+   ```
+   *You should receive a reply confirming you are connected to the sandbox.*
+
+2. **Book an Appointment:**
+   Go to the live website: [https://epwq-appointment-system.vercel.app](https://epwq-appointment-system.vercel.app)
+   Fill out the form using the **same phone number** you used to join the sandbox (use E.164 format, e.g., `+91...` or `+1...`).
+
+3. **Verification:**
+   As soon as you click **"Schedule & Send Confirmation"**, you will instantly receive a WhatsApp confirmation message to your registered number. Furthermore, if you scheduled the appointment to be within the next hour, a reminder message will be sent.
+
 ## License
 
 Proprietary — El Paso Water Quality LLC
